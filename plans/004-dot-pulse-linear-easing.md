@@ -1,6 +1,6 @@
 # 004 — Use linear easing for the looping brand-dot pulse
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 19104f4
 - **Severity**: MEDIUM
 - **Category**: 2. Easing & duration

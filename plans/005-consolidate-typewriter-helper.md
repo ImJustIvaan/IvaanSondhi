@@ -1,6 +1,6 @@
 # 005 — Consolidate the two hand-rolled typewriter implementations
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 19104f4
 - **Severity**: LOW
 - **Category**: 7. Cohesion & tokens

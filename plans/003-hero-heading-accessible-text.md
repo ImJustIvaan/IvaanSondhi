@@ -1,6 +1,6 @@
 # 003 — Make the hero heading's real text available immediately
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 19104f4
 - **Severity**: HIGH
 - **Category**: 6. Accessibility / correctness

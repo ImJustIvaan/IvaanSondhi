@@ -4,9 +4,9 @@
 | --- | --- | --- | --- |
 | 001 | [Add scroll-reveal to section content and project rows](001-scroll-reveal.md) | MEDIUM | DONE |
 | 002 | [Highlight the nav link for the section currently in view](002-nav-active-state.md) | MEDIUM | DONE |
-| 003 | [Make the hero heading's real text available immediately](003-hero-heading-accessible-text.md) | HIGH | TODO |
-| 004 | [Use linear easing for the looping brand-dot pulse](004-dot-pulse-linear-easing.md) | MEDIUM | TODO |
-| 005 | [Consolidate the two hand-rolled typewriter implementations](005-consolidate-typewriter-helper.md) | LOW | TODO |
+| 003 | [Make the hero heading's real text available immediately](003-hero-heading-accessible-text.md) | HIGH | DONE |
+| 004 | [Use linear easing for the looping brand-dot pulse](004-dot-pulse-linear-easing.md) | MEDIUM | DONE |
+| 005 | [Consolidate the two hand-rolled typewriter implementations](005-consolidate-typewriter-helper.md) | LOW | DONE |
 
 ## Recommended order
 
