@@ -90,6 +90,28 @@
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
+  .progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: progress-grow linear;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress-bar { display: none; }
+  }
+  @supports not (animation-timeline: scroll()) {
+    .progress-bar { display: none; }
+  }
   .topbar-inner {
     display: flex;
     align-items: center;
@@ -439,6 +461,7 @@
   }
   .contact p { color: var(--muted); max-width: 48ch; margin: 0 0 1.5rem; }
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -450,12 +473,20 @@
     text-decoration: none;
     padding: 0.75rem 1.2rem;
     border-radius: 4px;
+    overflow: hidden;
     transition: transform 150ms var(--ease-ui), opacity 150ms var(--ease-ui);
   }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover { transform: translateY(-1px); opacity: 0.92; }
   }
   .btn:active { transform: translateY(0) scale(0.98); }
+  .btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent-ink) 35%, transparent);
+    transform: scale(0);
+    pointer-events: none;
+  }
   .btn:focus-visible, a:focus-visible, .toplinks a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -505,6 +536,7 @@
 <div class="grain" aria-hidden="true"></div>
 
 <div class="topbar">
+  <div class="progress-bar" aria-hidden="true"></div>
   <div class="topbar-inner">
     <a class="brand" href="#top"><span class="dot"></span>ivaan.sondhi</a>
     <nav class="toplinks">
@@ -686,5 +718,31 @@
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
     sections.forEach(function (section) { io.observe(section); });
+  })();
+
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.6;
+        var span = document.createElement('span');
+        span.className = 'ripple';
+        span.style.width = size + 'px';
+        span.style.height = size + 'px';
+        span.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        span.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(span);
+        var anim = span.animate(
+          [
+            { transform: 'scale(0)', opacity: 0.6 },
+            { transform: 'scale(1)', opacity: 0 }
+          ],
+          { duration: 450, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+        anim.onfinish = function () { span.remove(); };
+      });
+    });
   })();
 </script>
