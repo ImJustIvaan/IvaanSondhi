@@ -1,4 +1,5 @@
 <title>Ivaan Sondhi</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='10' y='42' font-family='monospace' font-size='30' font-weight='700' fill='%23b5540f'%3E&gt;_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -185,9 +186,6 @@
     height: 2px;
     background: var(--accent);
     border-radius: 1px;
-  }
-  @media (max-width: 640px) {
-    .toplinks a:nth-child(3) { display: none; }
   }
 
   /* ---- hero ---- */
@@ -485,36 +483,6 @@
     .project .go { grid-column: 2; }
   }
 
-  /* ---- now / skills band ---- */
-  .now {
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .now-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: clamp(1.5rem, 4vw, 3rem);
-  }
-  .now-col h4 {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    margin: 0 0 0.9rem;
-    font-weight: 500;
-  }
-  .now-col ul { list-style: none; margin: 0; padding: 0; }
-  .now-col li {
-    padding: 0.4rem 0;
-    font-size: 0.94rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .now-col li:last-child { border-bottom: none; }
-  @media (max-width: 780px) {
-    .now-grid { grid-template-columns: 1fr; gap: 2rem; }
-  }
-
   /* ---- contact / footer ---- */
   .contact {
     display: grid;
@@ -614,7 +582,6 @@
     <nav class="toplinks">
       <a href="#about">about</a>
       <a href="#work">work</a>
-      <a href="#now">now</a>
       <a href="#contact">contact</a>
     </nav>
   </div>
@@ -699,41 +666,6 @@
     <p class="more-note">(and many more to come)</p>
   </section>
 
-  <section id="now" class="now reveal">
-    <div class="wrap" style="padding: clamp(2.5rem, 6vw, 4rem) 0;">
-      <div class="section-head" style="border-bottom:none; margin-bottom: clamp(1.6rem,3vw,2.2rem);">
-        <h2>Right now</h2>
-        <span class="count">2026</span>
-      </div>
-      <div class="now-grid">
-        <div class="now-col">
-          <h4>LEARNING</h4>
-          <ul>
-            <li>Systems design fundamentals</li>
-            <li>Rust, slowly and stubbornly</li>
-            <li>How to write fewer, better tests</li>
-          </ul>
-        </div>
-        <div class="now-col">
-          <h4>BUILDING</h4>
-          <ul>
-            <li>A better coursework tracker, v2</li>
-            <li>Personal automation scripts</li>
-            <li>This site, in fact</li>
-          </ul>
-        </div>
-        <div class="now-col">
-          <h4>READING</h4>
-          <ul>
-            <li>Designing Data-Intensive Applications</li>
-            <li>Whatever's trending on Hacker News</li>
-            <li>Other people's diffs</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="contact" class="reveal">
     <div class="contact">
       <div>
@@ -804,7 +736,7 @@
   })();
 
   (function () {
-    var sections = ['about', 'work', 'now', 'contact']
+    var sections = ['about', 'work', 'contact']
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
     var links = Array.prototype.slice.call(
