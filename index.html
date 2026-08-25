@@ -216,35 +216,6 @@
     }
   }
 
-  .cursor-tag {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    display: none;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.55rem;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--surface);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 200ms var(--ease-ui);
-    will-change: transform;
-  }
-  .cursor-tag.is-visible { opacity: 1; }
-  @media (hover: hover) and (pointer: fine) {
-    .cursor-tag { display: flex; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cursor-tag { display: none; }
-  }
-
   /* ---- section scaffolding ---- */
   section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
   .section-head {
@@ -624,10 +595,6 @@
 
 </div>
 
-<div id="cursorTag" class="cursor-tag" aria-hidden="true">
-  <span>$</span><span>sudo rm -rf ./limits</span>
-</div>
-
 <script>
   (function () {
     var targets = document.querySelectorAll('.reveal');
@@ -670,45 +637,5 @@
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
     sections.forEach(function (section) { io.observe(section); });
-  })();
-
-  (function () {
-    var tag = document.getElementById('cursorTag');
-    var fineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!tag || !fineHover || reduceMotion) return;
-
-    var targetX = 0, targetY = 0;
-    var curX = 0, curY = 0;
-    var started = false;
-    var hideTimer = null;
-    var raf = null;
-
-    function loop() {
-      curX += (targetX - curX) * 0.18;
-      curY += (targetY - curY) * 0.18;
-      tag.style.transform = 'translate3d(' + curX + 'px, ' + curY + 'px, 0)';
-      raf = requestAnimationFrame(loop);
-    }
-
-    document.addEventListener('mousemove', function (e) {
-      targetX = e.clientX + 16;
-      targetY = e.clientY + 20;
-      if (!started) {
-        curX = targetX;
-        curY = targetY;
-        started = true;
-        loop();
-      }
-      tag.classList.add('is-visible');
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () {
-        tag.classList.remove('is-visible');
-      }, 2200);
-    });
-
-    document.addEventListener('mouseleave', function () {
-      tag.classList.remove('is-visible');
-    });
   })();
 </script>
