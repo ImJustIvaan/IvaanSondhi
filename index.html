@@ -236,9 +236,54 @@
     gap: 0.55rem;
   }
   .hero-side .k { color: var(--ink); }
-  .hero-side .prompt {
-    color: var(--accent);
-    margin-top: 0.2rem;
+
+  .terminal {
+    margin-top: 0.4rem;
+    background: #16181d;
+    border: 1px solid #2a2d34;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+    background: #1c1f26;
+    border-bottom: 1px solid #2a2d34;
+  }
+  .terminal-bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a3d45;
+  }
+  .terminal-bar span:nth-child(1) { background: #ff5f56; }
+  .terminal-bar span:nth-child(2) { background: #ffbd2e; }
+  .terminal-bar span:nth-child(3) { background: #27c93f; }
+  .terminal-body {
+    padding: 0.65rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #d4d4d4;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .terminal-prompt { color: #6ee7a8; }
+  .terminal-cmd { color: #f2f0eb; }
+  .terminal-caret {
+    display: inline-block;
+    width: 0.5ch;
+    height: 1em;
+    background: #f2f0eb;
+    vertical-align: text-bottom;
+    margin-left: 1px;
+    animation: blink 1.05s step-end infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .terminal-caret { animation: none; }
   }
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; align-items: start; }
@@ -567,7 +612,12 @@
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
       <div><span class="k">Status</span> &mdash; open to internships</div>
-      <div class="prompt" id="osPrompt">$ sudo rm -rf ./limits</div>
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <div class="terminal-body">
+          <span class="terminal-prompt">ivaan@web:~$</span> <span class="terminal-cmd" id="osPrompt"></span><span class="terminal-caret"></span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -732,9 +782,9 @@
     if (!el) return;
     var ua = navigator.userAgent || '';
     var commands = {
-      windows: '> rmdir /s /q .\\limits',
-      mac: '$ sudo rm -rf ./limits',
-      linux: '$ sudo rm -rf --no-preserve-root /limits'
+      windows: 'rmdir /s /q .\\limits',
+      mac: 'sudo rm -rf ./limits',
+      linux: 'sudo rm -rf --no-preserve-root /limits'
     };
     var text = commands.mac;
     if (/Windows/i.test(ua)) {
@@ -744,7 +794,21 @@
     } else if (/Mac OS X|Macintosh/i.test(ua)) {
       text = commands.mac;
     }
-    el.textContent = text;
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      el.textContent = text;
+      return;
+    }
+
+    var i = 0;
+    (function type() {
+      el.textContent = text.slice(0, i);
+      i++;
+      if (i <= text.length) {
+        setTimeout(type, 32);
+      }
+    })();
   })();
 
   (function () {
