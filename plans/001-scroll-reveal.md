@@ -1,6 +1,6 @@
 # 001 — Add scroll-reveal to section content and project rows
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: no git repo (single-file artifact: `index.html`, published as https://claude.ai/code/artifact/2913ce18-83df-4471-af7d-c7ea54ec275a)
 - **Severity**: MEDIUM
 - **Category**: 8. Missed opportunities (additive)

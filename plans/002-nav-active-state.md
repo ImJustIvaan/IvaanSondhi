@@ -1,6 +1,6 @@
 # 002 — Highlight the nav link for the section currently in view
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: no git repo (single-file artifact: `index.html`, published as https://claude.ai/code/artifact/2913ce18-83df-4471-af7d-c7ea54ec275a)
 - **Severity**: MEDIUM
 - **Category**: 8. Missed opportunities (additive)

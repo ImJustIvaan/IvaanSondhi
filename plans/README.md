@@ -2,8 +2,8 @@
 
 | # | Title | Severity | Status |
 | --- | --- | --- | --- |
-| 001 | [Add scroll-reveal to section content and project rows](001-scroll-reveal.md) | MEDIUM | TODO |
-| 002 | [Highlight the nav link for the section currently in view](002-nav-active-state.md) | MEDIUM | TODO |
+| 001 | [Add scroll-reveal to section content and project rows](001-scroll-reveal.md) | MEDIUM | DONE |
+| 002 | [Highlight the nav link for the section currently in view](002-nav-active-state.md) | MEDIUM | DONE |
 
 ## Recommended order
 
