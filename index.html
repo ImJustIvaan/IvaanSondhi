@@ -90,6 +90,12 @@
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
+  @media (prefers-reduced-transparency: reduce) {
+    .topbar {
+      background: var(--bg);
+      backdrop-filter: none;
+    }
+  }
   .progress-bar {
     position: absolute;
     left: 0;
@@ -168,6 +174,7 @@
   @media (hover: hover) and (pointer: fine) {
     .toplinks a:hover { color: var(--ink); }
   }
+  .toplinks a:active { color: var(--accent); transition-duration: 0ms; }
   .toplinks a.is-active { color: var(--ink); }
   .toplinks a.is-active::after {
     content: "";
