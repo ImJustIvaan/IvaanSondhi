@@ -206,14 +206,13 @@
     margin: 0 0 1rem;
   }
   .hero h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.6rem, 6.2vw, 4.6rem);
-    line-height: 1.02;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(2.9rem, 7.4vw, 5.4rem);
+    line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 0 0 1.1rem;
-    text-wrap: balance;
-    max-width: 14ch;
+    max-width: 16ch;
   }
   .hero h1 em {
     font-style: normal;
@@ -605,7 +604,7 @@
   <section class="hero">
     <div>
       <p class="eyebrow">// developer, student, always shipping something</p>
-      <h1>Ivaan Sondhi builds <em>small</em> things well<span class="cursor" aria-hidden="true"></span></h1>
+      <h1><noscript>Ivaan Sondhi builds <em>small</em> things well</noscript><span id="typeTarget"></span><span class="cursor" aria-hidden="true"></span></h1>
       <p class="lede">I write code, break it, and write it better. Somewhere between class assignments and side projects, mostly living in a terminal.</p>
     </div>
     <div class="hero-side">
@@ -734,6 +733,52 @@
 </div>
 
 <script>
+  (function () {
+    var target = document.getElementById('typeTarget');
+    if (!target) return;
+    var segments = [
+      { text: 'Ivaan Sondhi builds ', em: false },
+      { text: 'small', em: true },
+      { text: ' things well', em: false }
+    ];
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      segments.forEach(function (seg) {
+        var node = seg.em ? document.createElement('em') : document.createTextNode('');
+        if (seg.em) { node.textContent = seg.text; target.appendChild(node); }
+        else { target.appendChild(document.createTextNode(seg.text)); }
+      });
+      return;
+    }
+
+    var segIndex = 0;
+    var charIndex = 0;
+    var currentEl = null;
+
+    function typeNext() {
+      if (segIndex >= segments.length) return;
+      var seg = segments[segIndex];
+      if (charIndex === 0) {
+        currentEl = seg.em ? document.createElement('em') : document.createTextNode('');
+        target.appendChild(currentEl);
+      }
+      charIndex++;
+      var slice = seg.text.slice(0, charIndex);
+      if (seg.em) { currentEl.textContent = slice; }
+      else { currentEl.textContent = slice; }
+
+      if (charIndex >= seg.text.length) {
+        segIndex++;
+        charIndex = 0;
+      }
+      if (segIndex < segments.length) {
+        setTimeout(typeNext, 34);
+      }
+    }
+    typeNext();
+  })();
+
   (function () {
     var targets = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
