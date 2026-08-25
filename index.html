@@ -757,6 +757,25 @@
 </div>
 
 <script>
+  function typeText(el, text, delayMs, onDone) {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      el.textContent = text;
+      if (onDone) onDone();
+      return;
+    }
+    var i = 0;
+    (function tick() {
+      el.textContent = text.slice(0, i);
+      i++;
+      if (i <= text.length) {
+        setTimeout(tick, delayMs);
+      } else if (onDone) {
+        onDone();
+      }
+    })();
+  }
+
   (function () {
     var reveal = document.querySelector('.hero-heading-reveal');
     if (!reveal) return;
@@ -828,20 +847,7 @@
       text = commands.mac;
     }
 
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      el.textContent = text;
-      return;
-    }
-
-    var i = 0;
-    (function type() {
-      el.textContent = text.slice(0, i);
-      i++;
-      if (i <= text.length) {
-        setTimeout(type, 32);
-      }
-    })();
+    typeText(el, text, 32);
   })();
 
   (function () {
