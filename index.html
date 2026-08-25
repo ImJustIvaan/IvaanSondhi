@@ -560,7 +560,7 @@
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
       <div><span class="k">Status</span> &mdash; open to internships</div>
-      <div class="prompt">$ sudo rm -rf ./limits</div>
+      <div class="prompt" id="osPrompt">$ sudo rm -rf ./limits</div>
     </div>
   </section>
 
@@ -718,6 +718,26 @@
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
     sections.forEach(function (section) { io.observe(section); });
+  })();
+
+  (function () {
+    var el = document.getElementById('osPrompt');
+    if (!el) return;
+    var ua = navigator.userAgent || '';
+    var commands = {
+      windows: '> rmdir /s /q .\\limits',
+      mac: '$ sudo rm -rf ./limits',
+      linux: '$ sudo rm -rf --no-preserve-root /limits'
+    };
+    var text = commands.mac;
+    if (/Windows/i.test(ua)) {
+      text = commands.windows;
+    } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
+      text = commands.linux;
+    } else if (/Mac OS X|Macintosh/i.test(ua)) {
+      text = commands.mac;
+    }
+    el.textContent = text;
   })();
 
   (function () {
