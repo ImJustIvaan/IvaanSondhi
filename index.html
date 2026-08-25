@@ -1,0 +1,552 @@
+<title>Ivaan Sondhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --surface: #ffffff;
+    --surface-2: #edeae3;
+    --ink: #17181a;
+    --muted: #5b5e63;
+    --line: #dcd8d0;
+    --accent: #b5540f;
+    --accent-ink: #f7f5f1;
+    --code-bg: #eee9df;
+    display-face: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101113;
+      --surface: #17181b;
+      --surface-2: #1d1f22;
+      --ink: #f0ede6;
+      --muted: #9a9d a3;
+      --muted: #9a9da3;
+      --line: #2a2c30;
+      --accent: #ff9a3d;
+      --accent-ink: #17181a;
+      --code-bg: #1c1d20;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #101113;
+    --surface: #17181b;
+    --surface-2: #1d1f22;
+    --ink: #f0ede6;
+    --muted: #9a9da3;
+    --line: #2a2c30;
+    --accent: #ff9a3d;
+    --accent-ink: #17181a;
+    --code-bg: #1c1d20;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* ---- top bar ---- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+  .brand {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .brand .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+  .toplinks {
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2rem);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .toplinks a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .toplinks a:hover { color: var(--ink); }
+  @media (max-width: 640px) {
+    .toplinks a:nth-child(3) { display: none; }
+  }
+
+  /* ---- hero ---- */
+  .hero {
+    padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin: 0 0 1rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6.2vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.1rem;
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p.lede {
+    font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0;
+  }
+  .hero-side {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-left: 1px solid var(--line);
+    padding-left: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .hero-side .k { color: var(--ink); }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .hero-side { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 1.2rem; flex-direction: row; flex-wrap: wrap; gap: 1.4rem 2rem; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.55ch;
+    background: var(--accent);
+    margin-left: 0.1ch;
+    animation: blink 1.05s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+
+  /* ---- section scaffolding ---- */
+  section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-head .count {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ---- about ---- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .about-grid p { max-width: 62ch; color: var(--ink); }
+  .about-grid p + p { margin-top: 1rem; }
+  .about-grid .muted { color: var(--muted); }
+
+  .stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stack-list .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+  }
+  .stack-list .row span:first-child { color: var(--muted); }
+
+  /* ---- projects ---- */
+  .projects {
+    display: flex;
+    flex-direction: column;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+    padding: clamp(1.5rem, 3vw, 2rem) 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.18s ease;
+  }
+  .project:first-child { border-top: 1px solid var(--line); }
+  .project:hover { background: var(--surface); }
+  .project .idx {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding-top: 0.2rem;
+  }
+  .project h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    margin: 0 0 0.4rem;
+  }
+  .project p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 56ch;
+    font-size: 0.96rem;
+  }
+  .project .tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .project .tags span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.18rem 0.5rem;
+  }
+  .project .go {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 0.25rem;
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+  .project:hover .go { color: var(--accent); transform: translateX(3px); }
+  .project h3 { margin: 0; }
+  .more-note {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    margin: 1.1rem 0 0;
+  }
+  @media (max-width: 700px) {
+    .project { grid-template-columns: 32px 1fr; }
+    .project .go { grid-column: 2; }
+  }
+
+  /* ---- now / skills band ---- */
+  .now {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .now-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .now-col h4 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin: 0 0 0.9rem;
+    font-weight: 500;
+  }
+  .now-col ul { list-style: none; margin: 0; padding: 0; }
+  .now-col li {
+    padding: 0.4rem 0;
+    font-size: 0.94rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .now-col li:last-child { border-bottom: none; }
+  @media (max-width: 780px) {
+    .now-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ---- contact / footer ---- */
+  .contact {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .contact h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .contact p { color: var(--muted); max-width: 48ch; margin: 0 0 1.5rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 4px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn:focus-visible, a:focus-visible, .toplinks a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .contact-links a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--ink);
+    transition: color 0.15s ease;
+  }
+  .contact-links a span:last-child { color: var(--muted); }
+  .contact-links a:hover { color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.6rem 0 2.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 780px) {
+    .about-grid, .contact { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="dot"></span>ivaan.sondhi</a>
+    <nav class="toplinks">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#now">now</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">// developer, student, always shipping something</p>
+      <h1>Ivaan Sondhi builds <em>small</em> things well<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lede">I write code, break it, and write it better. Somewhere between class assignments and side projects, mostly living in a terminal.</p>
+    </div>
+    <div class="hero-side">
+      <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
+      <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
+      <div><span class="k">Status</span> &mdash; open to internships</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <h2>About</h2>
+      <span class="count">01</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a student who got into programming the way most people get into a bad habit: one small script to save time, then a much bigger one to save that script. Since then I've been building whatever seems useful that week, from class tools to weekend experiments.</p>
+        <p class="muted">Most of what I make lives at the intersection of "this is a little unnecessary" and "but now I don't have to do it by hand." I like tools that disappear once they work, and I'd rather spend a weekend automating something small than do it by hand twice.</p>
+      </div>
+      <div class="stack-list">
+        <div class="row"><span>languages</span><span>TypeScript, Python, C++</span></div>
+        <div class="row"><span>frontend</span><span>React, Tailwind, Vite</span></div>
+        <div class="row"><span>backend</span><span>Node, Postgres, Supabase</span></div>
+        <div class="row"><span>tooling</span><span>Git, Docker, Linux</span></div>
+        <div class="row"><span>currently</span><span>systems and automation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <span class="count">5</span>
+    </div>
+    <div class="projects">
+      <a class="project" href="#contact">
+        <span class="idx">01</span>
+        <div><h3>Minimal Clock</h3></div>
+        <span class="go">view &rarr;</span>
+      </a>
+      <a class="project" href="#contact">
+        <span class="idx">02</span>
+        <div><h3>Dice Roller</h3></div>
+        <span class="go">view &rarr;</span>
+      </a>
+      <a class="project" href="#contact">
+        <span class="idx">03</span>
+        <div><h3>RoCheap</h3></div>
+        <span class="go">view &rarr;</span>
+      </a>
+      <a class="project" href="#contact">
+        <span class="idx">04</span>
+        <div><h3>Pong Game</h3></div>
+        <span class="go">view &rarr;</span>
+      </a>
+      <a class="project" href="#contact">
+        <span class="idx">05</span>
+        <div><h3>Ivaan's FPS</h3></div>
+        <span class="go">view &rarr;</span>
+      </a>
+    </div>
+    <p class="more-note">(and many more to come)</p>
+  </section>
+
+  <section id="now" class="now">
+    <div class="wrap" style="padding: clamp(2.5rem, 6vw, 4rem) 0;">
+      <div class="section-head" style="border-bottom:none; margin-bottom: clamp(1.6rem,3vw,2.2rem);">
+        <h2>Right now</h2>
+        <span class="count">2026</span>
+      </div>
+      <div class="now-grid">
+        <div class="now-col">
+          <h4>LEARNING</h4>
+          <ul>
+            <li>Systems design fundamentals</li>
+            <li>Rust, slowly and stubbornly</li>
+            <li>How to write fewer, better tests</li>
+          </ul>
+        </div>
+        <div class="now-col">
+          <h4>BUILDING</h4>
+          <ul>
+            <li>A better coursework tracker, v2</li>
+            <li>Personal automation scripts</li>
+            <li>This site, in fact</li>
+          </ul>
+        </div>
+        <div class="now-col">
+          <h4>READING</h4>
+          <ul>
+            <li>Designing Data-Intensive Applications</li>
+            <li>Whatever's trending on Hacker News</li>
+            <li>Other people's diffs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <h2>Have something worth building? Let's talk.</h2>
+        <p>Open to internships, collaborations, and interesting problems in general. I reply faster than most forms suggest.</p>
+        <a class="btn" href="mailto:ivaan@ivaansondhi.com">Send an email &rarr;</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:ivaan@ivaansondhi.com"><span>Email</span><span>ivaan@ivaansondhi.com</span></a>
+        <a href="mailto:ivaan@ivaan.cc"><span>Email</span><span>ivaan@ivaan.cc</span></a>
+        <a href="https://github.com/imjustivaan" target="_blank" rel="noopener"><span>GitHub</span><span>@imjustivaan</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Ivaan Sondhi</span>
+    <span>built with code, not a template</span>
+  </footer>
+
+</div>
