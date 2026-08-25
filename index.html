@@ -205,7 +205,8 @@
     letter-spacing: 0.06em;
     margin: 0 0 1rem;
   }
-  .hero h1 {
+  .hero .hero-heading {
+    position: relative;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(2.9rem, 7.4vw, 5.4rem);
@@ -215,9 +216,28 @@
     text-wrap: balance;
     max-width: 16ch;
   }
-  .hero h1 em {
+  .hero .hero-heading em {
     font-style: normal;
     color: var(--accent);
+  }
+  .hero-heading-real {
+    visibility: hidden;
+  }
+  .hero-heading-reveal {
+    position: absolute;
+    inset: 0;
+    visibility: visible;
+    clip-path: inset(0 100% 0 0);
+  }
+  .hero-heading-reveal.is-typed {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1100ms var(--ease-ui);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-heading-reveal {
+      clip-path: inset(0 0 0 0);
+      transition: none;
+    }
   }
   .hero p.lede {
     font-size: clamp(1.02rem, 1.5vw, 1.2rem);
@@ -605,7 +625,10 @@
   <section class="hero">
     <div>
       <p class="eyebrow">// developer, student, always shipping something</p>
-      <h1><noscript>Ivaan Sondhi builds <em>small</em> things well</noscript><span id="typeTarget"></span><span class="cursor" aria-hidden="true"></span></h1>
+      <h1 class="hero-heading">
+        <span class="hero-heading-real">Ivaan Sondhi builds <em>small</em> things well</span>
+        <span class="hero-heading-reveal" aria-hidden="true">Ivaan Sondhi builds <em>small</em> things well<span class="cursor" aria-hidden="true"></span></span>
+      </h1>
       <p class="lede">I write code, break it, and write it better. Somewhere between class assignments and side projects, mostly living in a terminal.</p>
     </div>
     <div class="hero-side">
@@ -735,49 +758,13 @@
 
 <script>
   (function () {
-    var target = document.getElementById('typeTarget');
-    if (!target) return;
-    var segments = [
-      { text: 'Ivaan Sondhi builds ', em: false },
-      { text: 'small', em: true },
-      { text: ' things well', em: false }
-    ];
+    var reveal = document.querySelector('.hero-heading-reveal');
+    if (!reveal) return;
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion) {
-      segments.forEach(function (seg) {
-        var node = seg.em ? document.createElement('em') : document.createTextNode('');
-        if (seg.em) { node.textContent = seg.text; target.appendChild(node); }
-        else { target.appendChild(document.createTextNode(seg.text)); }
-      });
-      return;
-    }
-
-    var segIndex = 0;
-    var charIndex = 0;
-    var currentEl = null;
-
-    function typeNext() {
-      if (segIndex >= segments.length) return;
-      var seg = segments[segIndex];
-      if (charIndex === 0) {
-        currentEl = seg.em ? document.createElement('em') : document.createTextNode('');
-        target.appendChild(currentEl);
-      }
-      charIndex++;
-      var slice = seg.text.slice(0, charIndex);
-      if (seg.em) { currentEl.textContent = slice; }
-      else { currentEl.textContent = slice; }
-
-      if (charIndex >= seg.text.length) {
-        segIndex++;
-        charIndex = 0;
-      }
-      if (segIndex < segments.length) {
-        setTimeout(typeNext, 34);
-      }
-    }
-    typeNext();
+    if (reduceMotion) return;
+    requestAnimationFrame(function () {
+      reveal.classList.add('is-typed');
+    });
   })();
 
   (function () {
