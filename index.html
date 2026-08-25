@@ -180,6 +180,10 @@
     gap: 0.55rem;
   }
   .hero-side .k { color: var(--ink); }
+  .hero-side .prompt {
+    color: var(--accent);
+    margin-top: 0.2rem;
+  }
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; align-items: start; }
     .hero-side { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 1.2rem; flex-direction: row; flex-wrap: wrap; gap: 1.4rem 2rem; }
@@ -480,6 +484,7 @@
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
       <div><span class="k">Status</span> &mdash; open to internships</div>
+      <div class="prompt">$ sudo rm -rf ./limits</div>
     </div>
   </section>
 
