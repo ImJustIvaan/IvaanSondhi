@@ -2,7 +2,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='10' y='42' font-family='monospace' font-size='30' font-weight='700' fill='%23b5540f'%3E&gt;_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -16,6 +16,7 @@
     --accent-ink: #0a0705;
     --code-bg: #150f0a;
     --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+    --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -618,13 +619,136 @@
     font: 500 9px var(--font-mono); color: #0a0705; background: #ff8a2b;
     padding: 1px 6px; border-radius: 3px; white-space: nowrap;
   }
+
+  /* ---- light theme (pull the cord) ---- */
+  :root[data-theme="light"] {
+    --bg: #f4efe6; --surface: #ffffff; --surface-2: #ebe3d3; --ink: #17130f; --muted: #6b6258;
+    --line: #ddd3c4; --accent: #c4560f; --accent-ink: #fff7ee; --code-bg: #ebe3d3;
+    color-scheme: light;
+  }
+  :root[data-theme="light"] body { background-image: radial-gradient(rgba(120, 90, 50, 0.14) 1px, transparent 1px); }
+  :root[data-theme="light"] .topbar { box-shadow: none; border-bottom-color: var(--line); }
+  html { transition: background 400ms ease; }
+  body { transition: background-color 400ms ease, color 400ms ease; }
+
+  /* serif italic accents */
+  .hero .hero-heading em, .section-head h2 em {
+    font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--accent);
+  }
+
+  /* ---- pull cord ---- */
+  .cord {
+    position: absolute; top: 100%; right: calc(clamp(1.25rem, 4vw, 3rem) + 1.1rem);
+    width: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .cord-line { width: 2px; height: 30px; background: var(--muted); transition: height 160ms var(--ease-ui); }
+  .cord-bead {
+    width: 11px; height: 11px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 10px var(--accent); transition: transform 160ms var(--ease-ui);
+  }
+  .cord.is-pulled .cord-line { height: 42px; }
+  @media (hover: hover) and (pointer: fine) { .cord:hover .cord-line { height: 36px; } }
+
+  /* ---- retro monitor ---- */
+  .crt {
+    margin: 0 0 0.4rem; padding: 12px 12px 9px; border-radius: 14px;
+    background: linear-gradient(160deg, #e9dfc9, #cdbfa4);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 138, 43, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    color: #4a4132;
+  }
+  .crt-screen {
+    --tint: #86c795;
+    position: relative; aspect-ratio: 4 / 3; border-radius: 9px; overflow: hidden; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--tint) 38%, #0c1510), #0a110d 75%);
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.7);
+    transition: --tint 300ms;
+  }
+  .crt-screen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+    animation: crt-flick 4s steps(2) infinite;
+  }
+  @keyframes crt-flick { 50% { opacity: 0.82; } }
+  .crt-screen.is-tuning { animation: crt-tune 280ms steps(4); }
+  @keyframes crt-tune { 0% { filter: brightness(2.4) blur(2px); transform: scaleY(0.92); } 100% { filter: none; transform: none; } }
+  .crt-tag, .crt-ch {
+    position: absolute; top: 8px; font: 600 8px var(--font-mono); letter-spacing: 0.08em; color: var(--tint);
+  }
+  .crt-tag { left: 10px; } .crt-ch { right: 10px; }
+  .crt-mono {
+    position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 14px;
+    font: 700 clamp(3rem, 9vw, 4.2rem) var(--font-display); letter-spacing: -0.04em;
+    color: color-mix(in srgb, var(--tint) 85%, #fff); opacity: 0.85;
+    text-shadow: 0 0 18px var(--tint);
+  }
+  .crt-name { position: absolute; left: 10px; bottom: 8px; display: flex; flex-direction: column; line-height: 1.2; }
+  .crt-name b { font: 600 11px var(--font-display); color: #f2f6ef; }
+  .crt-name small { font: 500 7px var(--font-mono); letter-spacing: 0.1em; color: var(--tint); }
+  .crt-bars { position: absolute; right: 10px; bottom: 9px; display: flex; gap: 2px; align-items: flex-end; height: 12px; }
+  .crt-bars i { width: 2px; background: var(--tint); animation: bar 1s ease-in-out infinite; }
+  .crt-bars i:nth-child(1) { height: 4px; animation-delay: -0.2s; } .crt-bars i:nth-child(2) { height: 9px; animation-delay: -0.5s; }
+  .crt-bars i:nth-child(3) { height: 6px; animation-delay: -0.8s; } .crt-bars i:nth-child(4) { height: 11px; animation-delay: -0.1s; }
+  .crt-bars i:nth-child(5) { height: 7px; animation-delay: -0.6s; }
+  @keyframes bar { 50% { transform: scaleY(0.35); transform-origin: bottom; } }
+  .crt-foot { display: flex; justify-content: space-between; align-items: center; padding: 9px 2px 0; }
+  .crt-label { font: 600 11px var(--font-display); letter-spacing: 0.01em; }
+  .crt-label small { font: 500 7px var(--font-mono); opacity: 0.6; margin-left: 3px; }
+  .crt-btns { display: flex; gap: 6px; }
+  .crt-btns button {
+    width: 20px; height: 12px; border-radius: 3px; border: 1px solid #a89a7e; padding: 0; cursor: pointer;
+    background: linear-gradient(#f3ead6, #d6c9ae); box-shadow: 0 2px 0 #a89a7e; transition: transform 90ms, box-shadow 90ms;
+  }
+  .crt-btns button:active, .crt-btns button.is-on { transform: translateY(2px); box-shadow: 0 0 0 #a89a7e; }
+  .crt-btns button.is-on { background: linear-gradient(#d6c9ae, #c5b697); }
+  .crt-hint { font: 400 0.7rem var(--font-mono); color: var(--muted); margin: 0 0 0.6rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); }
+  @media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-side .crt, .hero-side .crt-hint { flex: 1 1 100%; } }
+
+  /* ---- doors ---- */
+  .doors-hint { font: 400 0.85rem var(--font-mono); color: var(--muted); margin: -0.6rem 0 1.4rem; }
+  .doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem, 2vw, 1.4rem); perspective: 900px; }
+  .door { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-align: center; font: inherit; }
+  .door-frame {
+    position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 999px 999px 4px 4px;
+    background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--door) 55%, #fff6e6), color-mix(in srgb, var(--door) 25%, #0a0705) 80%);
+    box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--door) 35%, #000), 0 10px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .door-leaf {
+    position: absolute; inset: 0; border-radius: inherit; transform-origin: left center;
+    background: linear-gradient(100deg, color-mix(in srgb, var(--door) 90%, #fff), var(--door));
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25), inset -10px 0 20px rgba(0, 0, 0, 0.18);
+    transition: transform 650ms var(--ease-ui);
+  }
+  .knob { position: absolute; right: 14%; top: 56%; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 6px #ffd23f; }
+  .door.is-open .door-leaf { transform: rotateY(-68deg); }
+  @media (hover: hover) and (pointer: fine) { .door:not(.is-open):hover .door-leaf { transform: rotateY(-14deg); } }
+  .door-label { display: block; margin-top: 0.7rem; font: 500 0.8rem var(--font-mono); color: var(--muted); transition: color 200ms; }
+  .door.is-open .door-label { color: var(--ink); }
+  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+  .door-panels { margin-top: 1.6rem; }
+  .door-panel[hidden] { display: none; }
+  .door-panel { animation: panel-in 450ms var(--ease-ui); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+  .door-panel .project:first-child { border-top: 1px solid var(--line); }
+  .next-door {
+    margin-top: 1.1rem; background: none; border: 1px solid var(--line); color: var(--ink); cursor: pointer;
+    font: 500 0.8rem var(--font-mono); padding: 0.5rem 0.9rem; border-radius: 4px; transition: border-color 150ms, color 150ms;
+  }
+  @media (hover: hover) and (pointer: fine) { .next-door:hover { border-color: var(--accent); color: var(--accent); } }
+  @media (prefers-reduced-motion: reduce) {
+    .crt-screen::after, .crt-bars i, .door-panel { animation: none; }
+    .door-leaf { transition: none; }
+  }
 </style>
 
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on");</script>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on");</script>
 <div class="grain" aria-hidden="true"></div>
 
 <div class="topbar">
   <div class="progress-bar" aria-hidden="true"></div>
+  <button type="button" class="cord" id="cord" aria-label="Toggle the lights" aria-pressed="false"><span class="cord-line"></span><span class="cord-bead"></span></button>
   <div class="topbar-inner">
     <a class="brand" href="#top"><span class="dot"></span>ivaan.sondhi</a>
     <nav class="toplinks">
@@ -647,6 +771,24 @@
       <p class="lede">I write code, break it, and write it better. Somewhere between class assignments and side projects, mostly living in a terminal.</p>
     </div>
     <div class="hero-side">
+      <figure class="crt" id="crt">
+        <div class="crt-screen" id="crtScreen" role="img" aria-label="Retro monitor showing Ivaan Sondhi">
+          <span class="crt-tag">&#9679; SIGNAL IN</span>
+          <span class="crt-ch" id="crtCh">CH 02</span>
+          <div class="crt-mono">IS</div>
+          <div class="crt-name"><b>Ivaan Sondhi</b><small id="crtRole">DEVELOPER &amp; MAKER</small></div>
+          <div class="crt-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="crt-foot">
+          <span class="crt-label">Workbench <small>MP-02</small></span>
+          <span class="crt-btns">
+            <button type="button" data-ch="0" aria-label="Channel 1"></button>
+            <button type="button" data-ch="1" aria-label="Channel 2" class="is-on"></button>
+            <button type="button" data-ch="2" aria-label="Channel 3"></button>
+          </span>
+        </div>
+      </figure>
+      <p class="crt-hint">&#8627; tap the pad or tune the monitor</p>
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
       <div><span class="k">Status</span> &mdash; open to internships</div>
@@ -681,35 +823,22 @@
 
   <section id="work" class="reveal">
     <div class="section-head">
-      <h2>Selected work</h2>
-      <span class="count">5</span>
+      <h2>The <em>workshops</em></h2>
+      <span class="count">4 doors</span>
     </div>
-    <div class="projects">
-      <a class="project reveal reveal-stagger" style="--reveal-index: 0" href="#contact">
-        <span class="idx">01</span>
-        <div><h3>Minimal Clock</h3></div>
-        <span class="go">view &rarr;</span>
-      </a>
-      <a class="project reveal reveal-stagger" style="--reveal-index: 1" href="#contact">
-        <span class="idx">02</span>
-        <div><h3>Dice Roller</h3></div>
-        <span class="go">view &rarr;</span>
-      </a>
-      <a class="project reveal reveal-stagger" style="--reveal-index: 2" href="#contact">
-        <span class="idx">03</span>
-        <div><h3>RoCheap</h3></div>
-        <span class="go">view &rarr;</span>
-      </a>
-      <a class="project reveal reveal-stagger" style="--reveal-index: 3" href="#contact">
-        <span class="idx">04</span>
-        <div><h3>Pong Game</h3></div>
-        <span class="go">view &rarr;</span>
-      </a>
-      <a class="project reveal reveal-stagger" style="--reveal-index: 4" href="#contact">
-        <span class="idx">05</span>
-        <div><h3>Ivaan's FPS</h3></div>
-        <span class="go">view &rarr;</span>
-      </a>
+    <p class="doors-hint">Every door opens a different workshop.</p>
+    <div class="doors" id="doors">
+      <button type="button" class="door is-open" data-door="0" style="--door:#4f7cff" aria-expanded="true"><span class="door-frame"><span class="door-leaf"><span class="knob"></span></span></span><span class="door-label">Web</span></button>
+      <button type="button" class="door" data-door="1" style="--door:#a97bff" aria-expanded="false"><span class="door-frame"><span class="door-leaf"><span class="knob"></span></span></span><span class="door-label">Tools</span></button>
+      <button type="button" class="door" data-door="2" style="--door:#7cc576" aria-expanded="false"><span class="door-frame"><span class="door-leaf"><span class="knob"></span></span></span><span class="door-label">Games</span></button>
+      <button type="button" class="door" data-door="3" style="--door:#ff8a2b" aria-expanded="false"><span class="door-frame"><span class="door-leaf"><span class="knob"></span></span></span><span class="door-label">Content</span></button>
+    </div>
+    <div class="door-panels" id="doorPanels" aria-live="polite">
+      <div class="door-panel" data-panel="0"><div class="project"><span class="idx">01</span><div><h3>RoCheap</h3></div><span class="go">web</span></div></div>
+      <div class="door-panel" data-panel="1" hidden><div class="project"><span class="idx">01</span><div><h3>Minimal Clock</h3></div><span class="go">tool</span></div><div class="project"><span class="idx">02</span><div><h3>Dice Roller</h3></div><span class="go">tool</span></div></div>
+      <div class="door-panel" data-panel="2" hidden><div class="project"><span class="idx">01</span><div><h3>Pong Game</h3></div><span class="go">game</span></div><div class="project"><span class="idx">02</span><div><h3>Ivaan's FPS</h3></div><span class="go">game</span></div></div>
+      <div class="door-panel" data-panel="3" hidden><div class="project"><span class="idx">01</span><div><h3>Content creation</h3></div><span class="go">video</span></div><div class="project"><span class="idx">02</span><div><h3>Animation</h3></div><span class="go">motion</span></div><div class="project"><span class="idx">03</span><div><h3>GFX art</h3></div><span class="go">design</span></div></div>
+      <button type="button" class="next-door" id="nextDoor">Next door &rarr;</button>
     </div>
     <p class="more-note">(and many more to come)</p>
   </section>
@@ -954,3 +1083,56 @@
     });
   })();
 </script>
+<script>
+  (function () {
+    var channels = [
+      { ch: 'CH 01', role: 'DEVELOPER', tint: '#e0a85e' },
+      { ch: 'CH 02', role: 'DEVELOPER & MAKER', tint: '#86c795' },
+      { ch: 'CH 03', role: 'CONTENT & GFX', tint: '#6fcfd8' }
+    ];
+    var screen = document.getElementById('crtScreen');
+    if (screen) {
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.crt-btns button'));
+      var cur = 1;
+      function tune(i) {
+        cur = (i + channels.length) % channels.length;
+        var c = channels[cur];
+        screen.style.setProperty('--tint', c.tint);
+        document.getElementById('crtCh').textContent = c.ch;
+        document.getElementById('crtRole').textContent = c.role;
+        btns.forEach(function (b, n) { b.classList.toggle('is-on', n === cur); });
+        screen.classList.remove('is-tuning'); void screen.offsetWidth; screen.classList.add('is-tuning');
+      }
+      btns.forEach(function (b, n) { b.addEventListener('click', function () { tune(n); }); });
+      screen.addEventListener('click', function () { tune(cur + 1); });
+    }
+
+    var doors = Array.prototype.slice.call(document.querySelectorAll('.door'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.door-panel'));
+    var active = 0;
+    function openDoor(i) {
+      active = (i + doors.length) % doors.length;
+      doors.forEach(function (d, n) { d.classList.toggle('is-open', n === active); d.setAttribute('aria-expanded', n === active); });
+      panels.forEach(function (p, n) { p.hidden = n !== active; });
+    }
+    doors.forEach(function (d, n) { d.addEventListener('click', function () { openDoor(n); }); });
+    var next = document.getElementById('nextDoor');
+    if (next) next.addEventListener('click', function () { openDoor(active + 1); });
+
+    var cord = document.getElementById('cord');
+    if (cord) {
+      var root = document.documentElement;
+      function sync() { cord.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light'); }
+      sync();
+      cord.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') === 'light';
+        if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('theme', light ? 'dark' : 'light'); } catch (e) {}
+        sync();
+        cord.classList.add('is-pulled');
+        setTimeout(function () { cord.classList.remove('is-pulled'); }, 220);
+      });
+    }
+  })();
+</script>
+
