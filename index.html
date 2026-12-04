@@ -6,15 +6,15 @@
 
 <style>
   :root {
-    --bg: #05060a;
-    --surface: #0b0d14;
-    --surface-2: #10131c;
-    --ink: #e8ecf5;
-    --muted: #8b93a7;
-    --line: #1b2030;
-    --accent: #5b8cff;
-    --accent-ink: #05060a;
-    --code-bg: #0e111a;
+    --bg: #0a0705;
+    --surface: #120d09;
+    --surface-2: #181109;
+    --ink: #f4ece3;
+    --muted: #a1968a;
+    --line: #2a1f16;
+    --accent: #ff8a2b;
+    --accent-ink: #0a0705;
+    --code-bg: #150f0a;
     --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
     --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -33,7 +33,7 @@
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    background-image: radial-gradient(rgba(110, 145, 255, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 160, 80, 0.16) 1px, transparent 1px);
     background-size: 24px 24px;
     background-attachment: fixed;
   }
@@ -65,8 +65,8 @@
     z-index: 20;
     background: color-mix(in srgb, var(--bg) 82%, transparent);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(91, 140, 255, 0.35);
-    box-shadow: 0 1px 14px rgba(70, 110, 255, 0.25);
+    border-bottom: 1px solid rgba(255, 138, 43, 0.35);
+    box-shadow: 0 1px 14px rgba(255, 110, 20, 0.25);
   }
   @media (prefers-reduced-transparency: reduce) {
     .topbar {
@@ -238,7 +238,7 @@
     border: 1px solid #2a2d34;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(91, 140, 255, 0.15), 0 8px 32px rgba(40, 80, 255, 0.18);
+    box-shadow: 0 0 0 1px rgba(255, 138, 43, 0.15), 0 8px 32px rgba(255, 100, 10, 0.18);
   }
   .terminal-bar {
     display: flex;
@@ -556,8 +556,8 @@
 
   .intro {
     position: fixed; inset: 0; z-index: 100;
-    background: #05060a;
-    background-image: radial-gradient(rgba(110, 145, 255, 0.18) 1px, transparent 1px);
+    background: #0a0705;
+    background-image: radial-gradient(rgba(255, 160, 80, 0.18) 1px, transparent 1px);
     background-size: 24px 24px;
     overflow: hidden;
     cursor: pointer;
@@ -566,12 +566,12 @@
   .intro.is-leaving { opacity: 0; pointer-events: none; }
   .intro-skip {
     position: absolute; right: 1rem; bottom: 1rem;
-    font-family: var(--font-mono); font-size: 0.72rem; color: #5d667c;
+    font-family: var(--font-mono); font-size: 0.72rem; color: #7a6a5a;
   }
   .intro-scan {
     position: absolute; left: 0; right: 0; top: 0; height: 14px;
-    border-top: 2px solid #5b8cff; border-bottom: 2px solid #3a63e8;
-    box-shadow: 0 0 18px 4px rgba(70, 110, 255, 0.55), 0 0 60px 10px rgba(70, 110, 255, 0.25);
+    border-top: 2px solid #ff8a2b; border-bottom: 2px solid #d9650f;
+    box-shadow: 0 0 18px 4px rgba(255, 110, 20, 0.55), 0 0 60px 10px rgba(255, 110, 20, 0.25);
     transform: translateY(-40px); opacity: 0;
   }
   .intro.is-building .intro-scan { animation: scan 1.5s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
@@ -585,7 +585,7 @@
     border-radius: 9px; background: #2a2d36; border: 1px solid #4a4f5c;
     color: #cfd6e6; font: 600 12px var(--font-mono);
     display: grid; place-items: center;
-    box-shadow: 0 0 24px rgba(91, 140, 255, 0.3);
+    box-shadow: 0 0 24px rgba(255, 138, 43, 0.3);
     transition: opacity 400ms var(--ease-ui), transform 400ms var(--ease-ui);
   }
   .intro.is-building .intro-badge { opacity: 0; transform: scale(0.6); }
@@ -593,21 +593,21 @@
   .swarm-cur svg { display: block; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6)); }
   .swarm-cur .pill {
     position: absolute; left: 12px; top: 14px;
-    font: 500 9px var(--font-mono); color: #05060a;
+    font: 500 9px var(--font-mono); color: #0a0705;
     padding: 2px 6px; border-radius: 6px; white-space: nowrap;
     box-shadow: 0 0 10px currentColor;
   }
   .wire {
-    position: absolute; border: 1px solid #5b8cff;
-    background: rgba(91, 140, 255, 0.07);
-    box-shadow: 0 0 14px rgba(70, 110, 255, 0.25) inset;
+    position: absolute; border: 1px solid #ff8a2b;
+    background: rgba(255, 138, 43, 0.07);
+    box-shadow: 0 0 14px rgba(255, 110, 20, 0.25) inset;
     clip-path: inset(0 100% 100% 0);
     transition: clip-path 600ms var(--ease-ui), opacity 500ms ease;
   }
   .wire.is-drawn { clip-path: inset(-10px -10px -10px -10px); }
   .wire.is-faded { opacity: 0; }
   .wire i {
-    position: absolute; width: 6px; height: 6px; background: #05060a; border: 1px solid #8fb0ff;
+    position: absolute; width: 6px; height: 6px; background: #0a0705; border: 1px solid #ffc07a;
   }
   .wire i:nth-child(1) { left: -4px; top: -4px; }
   .wire i:nth-child(2) { right: -4px; top: -4px; }
@@ -615,7 +615,7 @@
   .wire i:nth-child(4) { right: -4px; bottom: -4px; }
   .wire b {
     position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%);
-    font: 500 9px var(--font-mono); color: #05060a; background: #5b8cff;
+    font: 500 9px var(--font-mono); color: #0a0705; background: #ff8a2b;
     padding: 1px 6px; border-radius: 3px; white-space: nowrap;
   }
 </style>
@@ -776,7 +776,7 @@
     var cur = names.map(function (n, i) {
       var el = document.createElement('div');
       el.className = 'swarm-cur';
-      el.innerHTML = '<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l11 6-5 1.5L5 14z" fill="#fff" stroke="#05060a" stroke-width="0.8"/></svg><span class="pill" style="background:' + cols[i] + ';color:#05060a">' + n + '</span>';
+      el.innerHTML = '<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l11 6-5 1.5L5 14z" fill="#fff" stroke="#0a0705" stroke-width="0.8"/></svg><span class="pill" style="background:' + cols[i] + ';color:#0a0705">' + n + '</span>';
       ov.appendChild(el);
       return { el: el, a: (i / names.length) * Math.PI * 2, r: 70 + (i % 3) * 14, s: 0.9 + (i % 4) * 0.15, tx: 0, ty: 0, x: 0, y: 0 };
     });
