@@ -2,7 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0705">
 <title>Ivaan Sondhi</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='10' y='42' font-family='monospace' font-size='30' font-weight='700' fill='%23b5540f'%3E&gt;_%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -741,6 +742,20 @@
   .tw-cur { z-index: 2; }
   .tw-cur .pill { color: #0a0705; }
   .tw-cur.is-leaving { opacity: 0; transition: transform 700ms var(--ease-ui), opacity 600ms ease 150ms; }
+
+  /* ---- avatar ---- */
+  .avatar { margin: 0 0 0.6rem; position: relative; width: 150px; }
+  .avatar-frame { position: relative; padding: 6px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .avatar-frame img { display: block; width: 100%; height: auto; border-radius: 50%; background: #fdd5b4; box-shadow: 0 0 0 2px var(--accent), 0 10px 30px color-mix(in srgb, var(--accent) 30%, transparent); transition: transform 300ms var(--ease-ui); }
+  .avatar-frame i { position: absolute; width: 6px; height: 6px; background: var(--bg); border: 1px solid var(--accent); }
+  .avatar-frame i:nth-child(1) { left: -4px; top: -4px; } .avatar-frame i:nth-child(2) { right: -4px; top: -4px; }
+  .avatar-frame i:nth-child(3) { left: -4px; bottom: -4px; } .avatar-frame i:nth-child(4) { right: -4px; bottom: -4px; }
+  @media (hover: hover) and (pointer: fine) { .avatar:hover .avatar-frame img { transform: rotate(-5deg) scale(1.04); } }
+  .avatar-cur { position: absolute; right: -34px; bottom: -6px; animation: cur-float 3.2s ease-in-out infinite; }
+  .avatar-cur svg { display: block; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5)); }
+  .avatar-cur .pill { position: absolute; left: 12px; top: 14px; font: 500 9px var(--font-mono); color: #0a0705; background: #ffd23f; padding: 2px 6px; border-radius: 6px; }
+  @keyframes cur-float { 50% { transform: translate(-5px, -6px); } }
+  @media (prefers-reduced-motion: reduce) { .avatar-cur { animation: none; } }
 </style>
 
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}document.documentElement.classList.add("intro-on");</script>
@@ -771,6 +786,13 @@
       <p class="lede">I write code, break it, and write it better. Somewhere between class assignments and side projects, mostly living in a terminal.</p>
     </div>
     <div class="hero-side">
+      <figure class="avatar reveal">
+        <div class="avatar-frame">
+          <i></i><i></i><i></i><i></i>
+          <img src="avatar.png" width="150" height="150" alt="Ivaan's drawn avatar, winking and making a peace sign">
+        </div>
+        <span class="avatar-cur" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l11 6-5 1.5L5 14z" fill="#fff" stroke="#0a0705" stroke-width="0.8"/></svg><span class="pill">ivaan</span></span>
+      </figure>
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
       <div><span class="k">Status</span> &mdash; building and learning</div>
