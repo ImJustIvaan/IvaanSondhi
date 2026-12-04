@@ -724,6 +724,27 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .door-pre { opacity: 0; transform: translateY(18px); }
   .door-pre.is-in { opacity: 1; transform: none; transition: opacity 600ms var(--ease-ui), transform 600ms var(--ease-ui); transition-delay: var(--d, 0ms); }
+
+  #twLayer { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+  .tw-box {
+    position: absolute; left: 0; top: 0; border: 1px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 25%, transparent) inset;
+    animation: tw-box-in 220ms var(--ease-ui); transition: opacity 500ms ease;
+  }
+  @keyframes tw-box-in { from { opacity: 0; } }
+  .tw-box.is-leaving { opacity: 0; }
+  .tw-box i { position: absolute; width: 6px; height: 6px; background: var(--bg); border: 1px solid var(--accent); }
+  .tw-box i:nth-child(1) { left: -4px; top: -4px; } .tw-box i:nth-child(2) { right: -4px; top: -4px; }
+  .tw-box i:nth-child(3) { left: -4px; bottom: -4px; } .tw-box i:nth-child(4) { right: -4px; bottom: -4px; }
+  .tw-box b {
+    position: absolute; left: 50%; bottom: -19px; transform: translateX(-50%);
+    font: 500 9px var(--font-mono); color: var(--accent-ink); background: var(--accent);
+    padding: 1px 6px; border-radius: 3px; white-space: nowrap;
+  }
+  .tw-cur { z-index: 2; }
+  .tw-cur .pill { color: #0a0705; }
+  .tw-cur.is-leaving { opacity: 0; transition: transform 700ms var(--ease-ui), opacity 600ms ease 150ms; }
 </style>
 
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}document.documentElement.classList.add("intro-on");</script>
@@ -1102,18 +1123,59 @@
       return chars;
     }
 
-    function type(chars, delay) {
+    var layer = document.createElement('div');
+    layer.id = 'twLayer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+    var boxSel = '.eyebrow, .lede, .hero-side > div, .section-head h2, .about-grid p, .doors-hint, .contact h2, .contact p';
+    var names = ['ava', 'kai', 'mo', 'zed', 'ren', 'sol', 'ivy', 'nox', 'jun', 'ash'];
+    var cols = ['#ff5f6d', '#7cf06a', '#35d6ff', '#ffd23f', '#35d6ff', '#ffd23f', '#7cf06a', '#ff5f6d', '#c08bff', '#35d6ff'];
+    var who = 0;
+
+    function makeBox(el) {
+      var r = el.getBoundingClientRect();
+      var box = document.createElement('div');
+      box.className = 'tw-box';
+      box.innerHTML = '<i></i><i></i><i></i><i></i><b>' + Math.round(r.width) + ' \u00d7 ' + Math.round(r.height) + '</b>';
+      var cur = document.createElement('div');
+      cur.className = 'swarm-cur tw-cur';
+      var k = who++ % names.length;
+      cur.innerHTML = '<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l11 6-5 1.5L5 14z" fill="#fff" stroke="#0a0705" stroke-width="0.8"/></svg><span class="pill" style="background:' + cols[k] + '">' + names[k] + '</span>';
+      layer.appendChild(box); layer.appendChild(cur);
+      return { box: box, cur: cur };
+    }
+    function place(ui, el, ch) {
+      var r = el.getBoundingClientRect(), pad = 6;
+      ui.box.style.transform = 'translate(' + (r.left - pad) + 'px,' + (r.top - pad) + 'px)';
+      ui.box.style.width = (r.width + pad * 2) + 'px';
+      ui.box.style.height = (r.height + pad * 2) + 'px';
+      var c = ch.getBoundingClientRect();
+      ui.cx = c.right; ui.cy = c.bottom - 4;
+      ui.cur.style.transform = 'translate(' + ui.cx + 'px,' + ui.cy + 'px)';
+    }
+    function finish(ui) {
+      ui.cur.classList.add('is-leaving');
+      ui.cur.style.transform = 'translate(' + (ui.cx + 46) + 'px,' + (ui.cy - 34) + 'px)';
+      setTimeout(function () { ui.box.classList.add('is-leaving'); }, 250);
+      setTimeout(function () { ui.box.remove(); ui.cur.remove(); }, 1000);
+    }
+
+    function type(chars, delay, el) {
       var n = chars.length;
       if (!n) return;
       var total = Math.min(1500, Math.max(350, n * 22));
+      var framed = el.matches(boxSel);
       setTimeout(function () {
+        var ui = framed ? makeBox(el) : null;
         var t0 = performance.now(), last = -1;
         (function step(now) {
           var k = Math.max(1, Math.min(n, Math.ceil(((now - t0) / total) * n)));
           for (var i = last + 1; i < k; i++) chars[i].classList.add('on');
           if (last >= 0 && chars[last]) chars[last].classList.remove('is-cur');
           last = k - 1;
+          if (ui) place(ui, el, chars[last]);
           if (k < n) { chars[last].classList.add('is-cur'); requestAnimationFrame(step); }
+          else if (ui) finish(ui);
         })(t0);
       }, delay);
     }
@@ -1134,7 +1196,7 @@
           if (!en.isIntersecting) return;
           io.unobserve(en.target);
           if (en.target.classList.contains('door')) { en.target.classList.add('is-in'); return; }
-          type(en.target._tw, idx++ * 180);
+          type(en.target._tw, idx++ * 180, en.target);
         });
       }, { threshold: 0, rootMargin: '0px 0px -2% 0px' });
       els.forEach(function (e) { io.observe(e); });
