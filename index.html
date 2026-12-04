@@ -212,12 +212,6 @@
     clip-path: inset(0 0 0 0);
     transition: clip-path 1100ms var(--ease-ui);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-heading-reveal {
-      clip-path: inset(0 0 0 0);
-      transition: none;
-    }
-  }
   .hero p.lede {
     font-size: clamp(1.02rem, 1.5vw, 1.2rem);
     color: var(--muted);
@@ -762,7 +756,7 @@
     <div class="hero-side">
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
-      <div><span class="k">Status</span> &mdash; open to internships</div>
+      <div><span class="k">Status</span> &mdash; building and learning</div>
       <div class="terminal" aria-hidden="true">
         <div class="terminal-bar"><span></span><span></span><span></span></div>
         <div class="terminal-body">
@@ -818,7 +812,7 @@
     <div class="contact">
       <div>
         <h2>Have something worth building? Let's talk.</h2>
-        <p>Open to internships, collaborations, and interesting problems in general. I reply faster than most forms suggest.</p>
+        <p>Open to collaborations and interesting problems in general. I reply faster than most forms suggest.</p>
         <a class="btn" href="mailto:ivaan@ivaansondhi.com">Send an email &rarr;</a>
       </div>
       <div class="contact-links">
@@ -937,12 +931,6 @@
 </script>
 <script>
   function typeText(el, text, delayMs, onDone) {
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      el.textContent = text;
-      if (onDone) onDone();
-      return;
-    }
     var i = 0;
     (function tick() {
       el.textContent = text.slice(0, i);
@@ -958,8 +946,6 @@
   (function () {
     var reveal = document.querySelector('.hero-heading-reveal');
     if (!reveal) return;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
     afterIntro(function () {
       requestAnimationFrame(function () { reveal.classList.add('is-typed'); });
     });
@@ -1087,8 +1073,6 @@
 </script>
 <script>
   (function () {
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
     var sel = '.eyebrow, .lede, .hero-side > div:not(.terminal), .section-head h2, .about-grid p, .stack-list .row span, .doors-hint, .more-note, .contact h2, .contact p, .contact-links a span, footer span';
     var els = Array.prototype.slice.call(document.querySelectorAll(sel));
 
