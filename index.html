@@ -1,3 +1,6 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0705">
 <title>Ivaan Sondhi</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='10' y='42' font-family='monospace' font-size='30' font-weight='700' fill='%23b5540f'%3E&gt;_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -740,6 +743,37 @@
   @media (prefers-reduced-motion: reduce) {
     .crt-screen::after, .crt-bars i, .door-panel { animation: none; }
     .door-leaf { transition: none; }
+  }
+
+  /* ---- mobile ---- */
+  html { overflow-x: clip; }
+  @media (max-width: 700px) {
+    body { font-size: 15.5px; }
+    .topbar-inner { height: 54px; }
+    .toplinks { gap: 0.9rem; font-size: 0.78rem; }
+    .hero { padding-top: 2.4rem; gap: 2rem; }
+    .hero .hero-heading { font-size: clamp(2.5rem, 12.5vw, 3.4rem); }
+    .hero-side { gap: 0.7rem; }
+    .doors { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+    .door-frame { aspect-ratio: 4 / 4.2; }
+    .section-head { margin-bottom: 1.4rem; }
+    .project { grid-template-columns: 28px 1fr auto; gap: 0.8rem; margin-left: 0; padding-left: 0.5rem; }
+    .project .go { grid-column: auto; }
+    .contact h2 { max-width: none; }
+    .btn { width: 100%; justify-content: center; padding: 0.95rem 1.2rem; }
+    .contact-links a { flex-direction: column; gap: 0.1rem; }
+    .cord { right: 0.9rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .intro-skip { right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 360px) { .toplinks { gap: 0.65rem; } .brand { font-size: 0.8rem; } }
+  /* touch: no hover-only affordances, comfortable targets */
+  @media (hover: none) {
+    .crt-btns button { width: 28px; height: 18px; }
+    .next-door { padding: 0.7rem 1rem; }
+  }
+  @supports (padding: max(0px)) {
+    .wrap, .topbar-inner { padding-left: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left)); padding-right: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-right)); }
   }
 </style>
 
