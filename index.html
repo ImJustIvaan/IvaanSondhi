@@ -16,7 +16,6 @@
     --accent-ink: #f7f5f1;
     --code-bg: #eee9df;
     --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
-    display-face: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -28,7 +27,6 @@
       --surface: #17181b;
       --surface-2: #1d1f22;
       --ink: #f0ede6;
-      --muted: #9a9d a3;
       --muted: #9a9da3;
       --line: #2a2c30;
       --accent: #ff9a3d;
@@ -304,7 +302,7 @@
     .terminal-caret { animation: none; }
   }
   @media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; align-items: start; }
+    .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .hero-side { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 1.2rem; flex-direction: row; flex-wrap: wrap; gap: 1.4rem 2rem; }
   }
 
