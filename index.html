@@ -777,7 +777,7 @@
   }
 </style>
 
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on");</script>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}document.documentElement.classList.add("intro-on");</script>
 <div class="grain" aria-hidden="true"></div>
 
 <div class="topbar">
@@ -945,7 +945,8 @@
     });
 
     var t0 = performance.now(), built = false, ended = false;
-    var ORBIT = 1900, MOVE = 1300, HOLD = 900;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ORBIT = calm ? 1000 : 1900, MOVE = calm ? 800 : 1300, HOLD = calm ? 500 : 900;
     function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
     function build() {
@@ -972,7 +973,7 @@
       var t = now - t0;
       if (t < ORBIT) {
         cur.forEach(function (c) {
-          var ang = c.a + (t / 1000) * c.s * 2.2;
+          var ang = c.a + (t / 1000) * c.s * (calm ? 0.8 : 2.2);
           var rr = c.r * (0.4 + 0.6 * ease(Math.min(1, t / 700)));
           c.x = cx + Math.cos(ang) * rr; c.y = cy + Math.sin(ang) * rr;
           c.el.style.transform = 'translate(' + c.x + 'px,' + c.y + 'px)';
