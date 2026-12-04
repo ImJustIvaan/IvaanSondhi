@@ -653,60 +653,8 @@
   .cord.is-pulled .cord-line { height: 42px; }
   @media (hover: hover) and (pointer: fine) { .cord:hover .cord-line { height: 36px; } }
 
-  /* ---- retro monitor ---- */
-  .crt {
-    margin: 0 0 0.4rem; padding: 12px 12px 9px; border-radius: 14px;
-    background: linear-gradient(160deg, #e9dfc9, #cdbfa4);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 138, 43, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    color: #4a4132;
-  }
-  .crt-screen {
-    --tint: #86c795;
-    position: relative; aspect-ratio: 4 / 3; border-radius: 9px; overflow: hidden; cursor: pointer;
-    background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--tint) 38%, #0c1510), #0a110d 75%);
-    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.7);
-    transition: --tint 300ms;
-  }
-  .crt-screen::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
-    animation: crt-flick 4s steps(2) infinite;
-  }
-  @keyframes crt-flick { 50% { opacity: 0.82; } }
-  .crt-screen.is-tuning { animation: crt-tune 280ms steps(4); }
-  @keyframes crt-tune { 0% { filter: brightness(2.4) blur(2px); transform: scaleY(0.92); } 100% { filter: none; transform: none; } }
-  .crt-tag, .crt-ch {
-    position: absolute; top: 8px; font: 600 8px var(--font-mono); letter-spacing: 0.08em; color: var(--tint);
-  }
-  .crt-tag { left: 10px; } .crt-ch { right: 10px; }
-  .crt-mono {
-    position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 14px;
-    font: 700 clamp(3rem, 9vw, 4.2rem) var(--font-display); letter-spacing: -0.04em;
-    color: color-mix(in srgb, var(--tint) 85%, #fff); opacity: 0.85;
-    text-shadow: 0 0 18px var(--tint);
-  }
-  .crt-name { position: absolute; left: 10px; bottom: 8px; display: flex; flex-direction: column; line-height: 1.2; }
-  .crt-name b { font: 600 11px var(--font-display); color: #f2f6ef; }
-  .crt-name small { font: 500 7px var(--font-mono); letter-spacing: 0.1em; color: var(--tint); }
-  .crt-bars { position: absolute; right: 10px; bottom: 9px; display: flex; gap: 2px; align-items: flex-end; height: 12px; }
-  .crt-bars i { width: 2px; background: var(--tint); animation: bar 1s ease-in-out infinite; }
-  .crt-bars i:nth-child(1) { height: 4px; animation-delay: -0.2s; } .crt-bars i:nth-child(2) { height: 9px; animation-delay: -0.5s; }
-  .crt-bars i:nth-child(3) { height: 6px; animation-delay: -0.8s; } .crt-bars i:nth-child(4) { height: 11px; animation-delay: -0.1s; }
-  .crt-bars i:nth-child(5) { height: 7px; animation-delay: -0.6s; }
-  @keyframes bar { 50% { transform: scaleY(0.35); transform-origin: bottom; } }
-  .crt-foot { display: flex; justify-content: space-between; align-items: center; padding: 9px 2px 0; }
-  .crt-label { font: 600 11px var(--font-display); letter-spacing: 0.01em; }
-  .crt-label small { font: 500 7px var(--font-mono); opacity: 0.6; margin-left: 3px; }
-  .crt-btns { display: flex; gap: 6px; }
-  .crt-btns button {
-    width: 20px; height: 12px; border-radius: 3px; border: 1px solid #a89a7e; padding: 0; cursor: pointer;
-    background: linear-gradient(#f3ead6, #d6c9ae); box-shadow: 0 2px 0 #a89a7e; transition: transform 90ms, box-shadow 90ms;
-  }
-  .crt-btns button:active, .crt-btns button.is-on { transform: translateY(2px); box-shadow: 0 0 0 #a89a7e; }
-  .crt-btns button.is-on { background: linear-gradient(#d6c9ae, #c5b697); }
-  .crt-hint { font: 400 0.7rem var(--font-mono); color: var(--muted); margin: 0 0 0.6rem; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); }
-  @media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-side .crt, .hero-side .crt-hint { flex: 1 1 100%; } }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); }
+  @media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 
   /* ---- doors ---- */
   .doors-hint { font: 400 0.85rem var(--font-mono); color: var(--muted); margin: -0.6rem 0 1.4rem; }
@@ -741,7 +689,7 @@
   }
   @media (hover: hover) and (pointer: fine) { .next-door:hover { border-color: var(--accent); color: var(--accent); } }
   @media (prefers-reduced-motion: reduce) {
-    .crt-screen::after, .crt-bars i, .door-panel { animation: none; }
+    .door-panel { animation: none; }
     .door-leaf { transition: none; }
   }
 
@@ -769,7 +717,6 @@
   @media (max-width: 360px) { .toplinks { gap: 0.65rem; } .brand { font-size: 0.8rem; } }
   /* touch: no hover-only affordances, comfortable targets */
   @media (hover: none) {
-    .crt-btns button { width: 28px; height: 18px; }
     .next-door { padding: 0.7rem 1rem; }
   }
   @supports (padding: max(0px)) {
@@ -805,24 +752,6 @@
       <p class="lede">I write code, break it, and write it better. Somewhere between class assignments and side projects, mostly living in a terminal.</p>
     </div>
     <div class="hero-side">
-      <figure class="crt" id="crt">
-        <div class="crt-screen" id="crtScreen" role="img" aria-label="Retro monitor showing Ivaan Sondhi">
-          <span class="crt-tag">&#9679; SIGNAL IN</span>
-          <span class="crt-ch" id="crtCh">CH 02</span>
-          <div class="crt-mono">IS</div>
-          <div class="crt-name"><b>Ivaan Sondhi</b><small id="crtRole">DEVELOPER &amp; MAKER</small></div>
-          <div class="crt-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="crt-foot">
-          <span class="crt-label">Workbench <small>MP-02</small></span>
-          <span class="crt-btns">
-            <button type="button" data-ch="0" aria-label="Channel 1"></button>
-            <button type="button" data-ch="1" aria-label="Channel 2" class="is-on"></button>
-            <button type="button" data-ch="2" aria-label="Channel 3"></button>
-          </span>
-        </div>
-      </figure>
-      <p class="crt-hint">&#8627; tap the pad or tune the monitor</p>
       <div><span class="k">Based</span> &mdash; on campus, online everywhere else</div>
       <div><span class="k">Focus</span> &mdash; web apps, dev tooling, automation</div>
       <div><span class="k">Status</span> &mdash; open to internships</div>
@@ -1120,28 +1049,6 @@
 </script>
 <script>
   (function () {
-    var channels = [
-      { ch: 'CH 01', role: 'DEVELOPER', tint: '#e0a85e' },
-      { ch: 'CH 02', role: 'DEVELOPER & MAKER', tint: '#86c795' },
-      { ch: 'CH 03', role: 'CONTENT & GFX', tint: '#6fcfd8' }
-    ];
-    var screen = document.getElementById('crtScreen');
-    if (screen) {
-      var btns = Array.prototype.slice.call(document.querySelectorAll('.crt-btns button'));
-      var cur = 1;
-      function tune(i) {
-        cur = (i + channels.length) % channels.length;
-        var c = channels[cur];
-        screen.style.setProperty('--tint', c.tint);
-        document.getElementById('crtCh').textContent = c.ch;
-        document.getElementById('crtRole').textContent = c.role;
-        btns.forEach(function (b, n) { b.classList.toggle('is-on', n === cur); });
-        screen.classList.remove('is-tuning'); void screen.offsetWidth; screen.classList.add('is-tuning');
-      }
-      btns.forEach(function (b, n) { b.addEventListener('click', function () { tune(n); }); });
-      screen.addEventListener('click', function () { tune(cur + 1); });
-    }
-
     var doors = Array.prototype.slice.call(document.querySelectorAll('.door'));
     var panels = Array.prototype.slice.call(document.querySelectorAll('.door-panel'));
     var active = 0;
